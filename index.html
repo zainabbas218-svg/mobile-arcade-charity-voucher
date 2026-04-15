@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mobile Arcade — Claim Your 30% Charity Discount</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── RESET ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:   #006AFC;
+      --bluedark: #0051CC;
+      --bluelight: #E8F1FF;
+      --white:  #FFFFFF;
+      --black:  #0A0A0A;
+      --gray:   #6B7280;
+      --lgray:  #F3F4F6;
+      --border: #E5E7EB;
+      --red:    #EF4444;
+      --green:  #10B981;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--lgray);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ─── NAV BAR ─── */
+    .navbar {
+      width: 100%;
+      background: var(--blue);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .navbar-mark {
+      width: 38px; height: 38px;
+      background: rgba(255,255,255,.2);
+      border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 14px; color: #fff;
+      letter-spacing: -0.5px; flex-shrink: 0;
+    }
+    .navbar-name { font-size: 16px; font-weight: 700; color: #fff; }
+    .navbar-sub  { font-size: 11px; color: rgba(255,255,255,.65); }
+
+    /* ─── HERO BANNER ─── */
+    .hero {
+      width: 100%;
+      background: var(--blue);
+      padding: 32px 24px 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 420px; height: 420px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.06);
+      top: -160px; right: -80px;
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 260px; height: 260px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.04);
+      bottom: -80px; left: -40px;
+      pointer-events: none;
+    }
+    .charity-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.3);
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-size: 12px; font-weight: 600; color: #fff;
+      margin-bottom: 20px;
+      position: relative; z-index: 1;
+    }
+    .hero-title {
+      font-size: clamp(28px, 7vw, 44px);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 12px;
+      position: relative; z-index: 1;
+    }
+    .hero-title span { color: rgba(255,255,255,.55); }
+    .hero-sub {
+      font-size: 15px;
+      color: rgba(255,255,255,.75);
+      position: relative; z-index: 1;
+      max-width: 360px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+
+    /* ─── DISCOUNT PILL ─── */
+    .discount-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border-radius: 999px;
+      padding: 10px 28px;
+      margin: 24px auto 0;
+      position: relative; z-index: 1;
+      box-shadow: 0 4px 24px rgba(0,0,0,.15);
+    }
+    .discount-pct { font-size: 32px; font-weight: 900; color: var(--blue); line-height: 1; }
+    .discount-txt { font-size: 14px; font-weight: 700; color: var(--black); }
+
+    /* ─── CARD ─── */
+    .card {
+      background: var(--white);
+      border-radius: 24px;
+      box-shadow: 0 8px 40px rgba(0,0,0,.10);
+      width: 100%;
+      max-width: 480px;
+      margin: -28px 16px 24px;
+      padding: 36px 32px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ─── STEPS ─── */
+    .steps-row {
+      display: flex;
+      gap: 0;
+      margin-bottom: 32px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .step-item {
+      flex: 1;
+      padding: 12px 8px;
+      text-align: center;
+      background: var(--lgray);
+      border-right: 1px solid var(--border);
+      position: relative;
+    }
+    .step-item:last-child { border-right: none; }
+    .step-item.active { background: var(--bluelight); }
+    .step-num {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: #fff;
+      font-size: 11px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 4px;
+    }
+    .step-item:not(.active) .step-num { background: #CBD5E1; }
+    .step-lbl { font-size: 10px; font-weight: 600; color: var(--gray); }
+    .step-item.active .step-lbl { color: var(--blue); }
+
+    /* ─── FORM ─── */
+    .form-title { font-size: 20px; font-weight: 800; color: var(--black); margin-bottom: 6px; }
+    .form-sub   { font-size: 13px; color: var(--gray); margin-bottom: 28px; line-height: 1.5; }
+
+    .field { margin-bottom: 18px; }
+    .field label {
+      display: block;
+      font-size: 13px; font-weight: 600;
+      color: var(--black);
+      margin-bottom: 6px;
+    }
+    .field label span { color: var(--red); }
+
+    .field input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      color: var(--black);
+      background: #fff;
+      transition: border-color .2s, box-shadow .2s;
+      outline: none;
+    }
+    .field input::placeholder { color: #9CA3AF; }
+    .field input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(0,106,252,.12);
+    }
+    .field input.error { border-color: var(--red); }
+    .field .err-msg {
+      font-size: 11px; color: var(--red);
+      margin-top: 4px; display: none;
+    }
+    .field input.error + .err-msg { display: block; }
+
+    .field .hint { font-size: 11px; color: var(--gray); margin-top: 4px; }
+
+    /* Checkbox row */
+    .consent-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .consent-row input[type="checkbox"] {
+      width: 18px; height: 18px; flex-shrink: 0;
+      accent-color: var(--blue);
+      margin-top: 2px; cursor: pointer;
+    }
+    .consent-row label {
+      font-size: 12px; color: var(--gray); line-height: 1.5; cursor: pointer;
+    }
+    .consent-row label a { color: var(--blue); text-decoration: none; }
+
+    /* Submit button */
+    .btn-submit {
+      width: 100%;
+      padding: 16px;
+      background: var(--blue);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 16px; font-weight: 700;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: background .2s, transform .1s, opacity .2s;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-submit:hover  { background: var(--bluedark); }
+    .btn-submit:active { transform: scale(.98); }
+    .btn-submit:disabled { opacity: .65; cursor: not-allowed; }
+
+    .spinner {
+      width: 18px; height: 18px;
+      border: 2.5px solid rgba(255,255,255,.4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+      display: none;
+    }
+    .btn-submit.loading .spinner { display: block; }
+    .btn-submit.loading .btn-text { display: none; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ─── SUCCESS SCREEN ─── */
+    .success-screen {
+      display: none;
+      text-align: center;
+      padding: 8px 0;
+    }
+    .success-icon {
+      width: 80px; height: 80px;
+      background: var(--bluelight);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 36px;
+    }
+    .success-title { font-size: 24px; font-weight: 900; color: var(--black); margin-bottom: 8px; }
+    .success-sub   { font-size: 14px; color: var(--gray); line-height: 1.6; margin-bottom: 28px; }
+
+    /* Discount badge */
+    .voucher-badge {
+      background: var(--bluelight);
+      border: 2px dashed var(--blue);
+      border-radius: 18px;
+      padding: 24px 20px;
+      margin-bottom: 24px;
+    }
+    .voucher-pct   { font-size: 60px; font-weight: 900; color: var(--blue); line-height: 1; }
+    .voucher-label { font-size: 16px; font-weight: 700; color: var(--black); margin: 4px 0 2px; }
+    .voucher-valid { font-size: 12px; color: var(--gray); }
+
+    .voucher-code-row {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--lgray);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+    }
+    .voucher-code { flex: 1; font-size: 22px; font-weight: 800; color: var(--black); letter-spacing: 3px; }
+    .copy-btn {
+      padding: 8px 16px;
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px; font-weight: 600;
+      cursor: pointer;
+      transition: background .2s;
+      flex-shrink: 0;
+    }
+    .copy-btn:hover { background: var(--bluedark); }
+
+    /* Expiry countdown */
+    .expiry-strip {
+      background: var(--lgray);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 13px; color: var(--gray);
+      display: flex; align-items: center; gap: 8px;
+      margin-bottom: 24px;
+    }
+    .expiry-strip strong { color: var(--black); }
+
+    /* How to use */
+    .how-title { font-size: 13px; font-weight: 700; color: var(--gray); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 14px; }
+    .how-steps { display: flex; gap: 8px; }
+    .how-step  { flex: 1; text-align: center; }
+    .how-num   { width: 32px; height: 32px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 auto 6px; }
+    .how-txt   { font-size: 10px; color: var(--gray); line-height: 1.4; font-weight: 500; }
+
+    /* ─── EVENT INFO STRIP ─── */
+    .event-strip {
+      width: 100%; max-width: 480px;
+      margin: 0 16px 24px;
+      background: var(--white);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      padding: 20px 24px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .event-strip-title { font-size: 11px; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: 1px; }
+    .event-row { display: flex; align-items: center; gap: 10px; }
+    .event-ico { font-size: 16px; flex-shrink: 0; }
+    .event-txt { font-size: 13px; color: var(--black); font-weight: 500; }
+
+    /* ─── CHARITY STRIP ─── */
+    .charity-strip {
+      width: 100%; max-width: 480px;
+      margin: 0 16px 32px;
+      text-align: center;
+    }
+    .charity-label { font-size: 11px; font-weight: 600; color: var(--gray); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+    .charity-pills { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+    .cpill {
+      background: var(--bluelight);
+      border: 1px solid rgba(0,106,252,.2);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 11px; font-weight: 600; color: var(--blue);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--blue);
+      color: rgba(255,255,255,.7);
+      font-size: 11px;
+      text-align: center;
+      padding: 18px 24px;
+      width: 100%;
+      margin-top: auto;
+    }
+    footer strong { color: #fff; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar">
+    <div class="navbar-mark">MA</div>
+    <div>
+      <div class="navbar-name">Mobile Arcade</div>
+      <div class="navbar-sub">Your local phone experts</div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="charity-badge">💙 Needham Charity Netball Match 2025</div>
+    <h1 class="hero-title">Claim Your<br><span>Exclusive</span> 30% Off</h1>
+    <p class="hero-sub">Register below to unlock your discount voucher valid on all accessories at Mobile Arcade.</p>
+    <div class="discount-pill">
+      <div class="discount-pct">30%</div>
+      <div class="discount-txt">OFF All<br>Accessories</div>
+    </div>
+  </div>
+
+  <!-- FORM CARD -->
+  <div class="card" id="mainCard">
+
+    <!-- Progress steps -->
+    <div class="steps-row">
+      <div class="step-item active" id="step1">
+        <div class="step-num">1</div>
+        <div class="step-lbl">Register</div>
+      </div>
+      <div class="step-item" id="step2">
+        <div class="step-num">2</div>
+        <div class="step-lbl">Confirm</div>
+      </div>
+      <div class="step-item" id="step3">
+        <div class="step-num">3</div>
+        <div class="step-lbl">Redeem</div>
+      </div>
+    </div>
+
+    <!-- REGISTRATION FORM -->
+    <div id="formSection">
+      <h2 class="form-title">Claim Your Voucher</h2>
+      <p class="form-sub">Fill in your details and your 30% discount will be activated instantly — valid for 1 month.</p>
+
+      <form id="regForm" novalidate>
+        <div class="field">
+          <label for="fname">Full Name <span>*</span></label>
+          <input type="text" id="fname" name="name" placeholder="e.g. Sarah Johnson" autocomplete="name" />
+          <div class="err-msg">Please enter your full name.</div>
+        </div>
+
+        <div class="field">
+          <label for="femail">Email Address <span>*</span></label>
+          <input type="email" id="femail" name="email" placeholder="e.g. sarah@email.com" autocomplete="email" />
+          <div class="err-msg">Please enter a valid email address.</div>
+        </div>
+
+        <div class="field">
+          <label for="fphone">Mobile Number <span>*</span></label>
+          <input type="tel" id="fphone" name="phone" placeholder="e.g. 07700 900123" autocomplete="tel" />
+          <div class="err-msg">Please enter your mobile number.</div>
+          <div class="hint">UK mobile number — used to verify your voucher in-store.</div>
+        </div>
+
+        <div class="consent-row">
+          <input type="checkbox" id="consent" name="consent" />
+          <label for="consent">
+            I agree to receive my voucher and occasional offers from Mobile Arcade. We'll never share your data.
+            <a href="#terms">View terms</a>.
+          </label>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">
+          <div class="spinner"></div>
+          <span class="btn-text">🎉 Claim My 30% Discount</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- SUCCESS SCREEN -->
+    <div class="success-screen" id="successSection">
+      <div class="success-icon">🎉</div>
+      <h2 class="success-title">You're In!</h2>
+      <p class="success-sub">
+        Your 30% discount is now active. Show this screen or quote your code at any Mobile Arcade store.
+      </p>
+
+      <!-- Discount badge -->
+      <div class="voucher-badge">
+        <div class="voucher-pct">30%</div>
+        <div class="voucher-label">OFF All Accessories</div>
+        <div class="voucher-valid">Valid for 1 month · All Mobile Arcade stores</div>
+      </div>
+
+      <!-- Code -->
+      <div class="voucher-code-row">
+        <div class="voucher-code" id="displayCode">CHARITY30</div>
+        <button class="copy-btn" onclick="copyCode()">Copy</button>
+      </div>
+
+      <!-- Expiry -->
+      <div class="expiry-strip">
+        <span>⏱</span>
+        <span>Expires: <strong id="expiryDate"></strong></span>
+      </div>
+
+      <!-- How to use -->
+      <div class="how-title">How to redeem</div>
+      <div class="how-steps">
+        <div class="how-step"><div class="how-num">1</div><div class="how-txt">Visit any Mobile Arcade store</div></div>
+        <div class="how-step"><div class="how-num">2</div><div class="how-txt">Pick your accessories</div></div>
+        <div class="how-step"><div class="how-num">3</div><div class="how-txt">Show this screen or quote the code</div></div>
+        <div class="how-step"><div class="how-num">4</div><div class="how-txt">Get 30% off instantly</div></div>
+      </div>
+    </div>
+
+  </div><!-- /card -->
+
+  <!-- EVENT INFO -->
+  <div class="event-strip">
+    <div class="event-strip-title">About This Event</div>
+    <div class="event-row"><div class="event-ico">📍</div><div class="event-txt">Needham Playing Fields, Suffolk</div></div>
+    <div class="event-row"><div class="event-ico">📅</div><div class="event-txt">Sunday 17th May 2025 · 10am – 3pm</div></div>
+    <div class="event-row"><div class="event-ico">🏅</div><div class="event-txt">Charity Netball Match — in aid of Dylan Fynn's recovery</div></div>
+  </div>
+
+  <!-- CHARITY PILLS -->
+  <div class="charity-strip">
+    <div class="charity-label">Raising funds for</div>
+    <div class="charity-pills">
+      <span class="cpill">Great Ormond Street Hospital</span>
+      <span class="cpill">Addenbrook's Hospital</span>
+      <span class="cpill">Cardiac Risk in the Young</span>
+    </div>
+  </div>
+
+  <!-- TERMS -->
+  <div id="terms" style="width:100%;max-width:480px;margin:0 16px 32px;padding:0 4px;">
+    <p style="font-size:11px;color:#9CA3AF;line-height:1.7;">
+      <strong style="color:#6B7280;">Terms &amp; Conditions:</strong>
+      Valid on accessories only (cases, chargers, cables, screen protectors). One use per customer. Cannot be combined with other offers.
+      Valid for 1 month from registration date. Redeemable at any Mobile Arcade store. Mobile Arcade reserves the right to withdraw this offer.
+      Your data is stored securely and used only for voucher management and occasional Mobile Arcade offers. Unsubscribe at any time.
+    </p>
+  </div>
+
+  <footer>
+    &copy; 2025 <strong>Mobile Arcade</strong> · Proud to support the Needham community 💙
+  </footer>
+
+  <!-- ─── JAVASCRIPT ─── -->
+  <script>
+    // ╔══════════════════════════════════════════════════════╗
+    // ║  CONFIG — Replace with your deployed Apps Script URL ║
+    // ╚══════════════════════════════════════════════════════╝
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyeRRU2b5casF7fOmOYo599kIBI1uOUZgCv-SnrIrCP5KiaSaq_2V-5LVjPJSZIF23Lqg/exec';
+    // Example:
+    // const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxXXXXX/exec';
+
+    // ── Set expiry date (1 month from today) ──
+    const expiry = new Date();
+    expiry.setMonth(expiry.getMonth() + 1);
+    document.getElementById('expiryDate').textContent =
+      expiry.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+    // ── Form validation helpers ──
+    function validate(input, testFn) {
+      const ok = testFn(input.value.trim());
+      input.classList.toggle('error', !ok);
+      return ok;
+    }
+
+    const isNotEmpty  = v => v.length > 1;
+    const isEmail     = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    const isPhone     = v => /^[\d\s\+\-\(\)]{7,}$/.test(v);
+
+    // Live validation on blur
+    document.getElementById('fname').addEventListener('blur',  () => validate(document.getElementById('fname'),  isNotEmpty));
+    document.getElementById('femail').addEventListener('blur', () => validate(document.getElementById('femail'), isEmail));
+    document.getElementById('fphone').addEventListener('blur', () => validate(document.getElementById('fphone'), isPhone));
+
+    // ── Form submit ──
+    document.getElementById('regForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const nameEl  = document.getElementById('fname');
+      const emailEl = document.getElementById('femail');
+      const phoneEl = document.getElementById('fphone');
+      const consent = document.getElementById('consent');
+
+      // Validate all fields
+      const ok = [
+        validate(nameEl,  isNotEmpty),
+        validate(emailEl, isEmail),
+        validate(phoneEl, isPhone),
+      ].every(Boolean);
+
+      if (!ok) return;
+
+      if (!consent.checked) {
+        alert('Please tick the consent box to continue.');
+        return;
+      }
+
+      // Show loading state
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.classList.add('loading');
+
+      const payload = {
+        name:      nameEl.value.trim(),
+        email:     emailEl.value.trim(),
+        phone:     phoneEl.value.trim(),
+        timestamp: new Date().toISOString(),
+        source:    'Needham Charity Netball 2025',
+        voucher:   'CHARITY30',
+      };
+
+      try {
+        // ── Send to Google Sheets via Apps Script ──
+        if (APPS_SCRIPT_URL && APPS_SCRIPT_URL !== 'YOUR_APPS_SCRIPT_DEPLOYED_URL_HERE') {
+          await fetch(APPS_SCRIPT_URL, {
+            method: 'POST',
+            mode:   'no-cors',   // Apps Script requires no-cors
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+        } else {
+          // Demo mode — simulate a 1s delay
+          await new Promise(r => setTimeout(r, 1000));
+          console.log('Demo mode — would send:', payload);
+        }
+
+        // ── Show success screen ──
+        showSuccess(payload.name);
+
+      } catch (err) {
+        console.error(err);
+        // Show success anyway — data might have been saved (no-cors hides response)
+        showSuccess(payload.name);
+      }
+    });
+
+    function showSuccess(name) {
+      document.getElementById('formSection').style.display = 'none';
+      document.getElementById('successSection').style.display = 'block';
+
+      // Update progress steps
+      document.getElementById('step1').classList.remove('active');
+      document.getElementById('step2').classList.add('active');
+      document.getElementById('step3').classList.add('active');
+
+      // Scroll to top of card smoothly
+      document.getElementById('mainCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function copyCode() {
+      const code = document.getElementById('displayCode').textContent;
+      navigator.clipboard.writeText(code).then(() => {
+        const btn = event.target;
+        btn.textContent = 'Copied!';
+        btn.style.background = '#059669';
+        setTimeout(() => {
+          btn.textContent = 'Copy';
+          btn.style.background = '';
+        }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
